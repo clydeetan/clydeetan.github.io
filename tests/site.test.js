@@ -124,4 +124,48 @@ test('contact', async () => {
   for (const [t, r] of ext) { assert.equal(t, '_blank'); assert.match(r, /noopener/); }
 });
 
+test('layout: no horizontal scroll at 375px', async () => {
+  const page = await openPage({ width: 375 });
+  const w = await page.evaluate(() => document.documentElement.scrollWidth);
+  assert.ok(w <= 375, `scrollWidth ${w}`);
+});
+
+test('nav: mobile toggle', async () => {
+  const page = await openPage({ width: 375 });
+  const link = page.locator('nav a[href="#skills"]');
+  const toggle = page.locator('.nav-toggle');
+  assert.equal(await link.isVisible(), false, 'links hidden initially');
+  await toggle.click();
+  assert.equal(await link.isVisible(), true, 'links visible after toggle');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  await link.click();
+  assert.equal(await link.isVisible(), false, 'links hidden after choosing');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+});
+
+test('nav: works without JS', async () => {
+  const page = await openPage({ width: 375, javaScriptEnabled: false });
+  assert.equal(await page.locator('nav a[href="#skills"]').isVisible(), true);
+});
+
+const bgLum = page => page.evaluate(() => {
+  const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+});
+
+test('theme: dark mode', async () => {
+  const light = await bgLum(await openPage({ colorScheme: 'light' }));
+  const dark = await bgLum(await openPage({ colorScheme: 'dark' }));
+  assert.notEqual(light, dark);
+  assert.ok(dark < 0.2, `dark luminance ${dark}`);
+});
+
+test('a11y: focus visible', async () => {
+  const page = await openPage();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  const style = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  assert.notEqual(style, 'none');
+});
+
 module.exports = { openPage };
