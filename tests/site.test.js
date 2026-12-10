@@ -168,4 +168,14 @@ test('a11y: focus visible', async () => {
   assert.notEqual(style, 'none');
 });
 
+test('meta', async () => {
+  const page = await openPage();
+  for (const sel of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[property="og:description"]',
+    'meta[property="og:url"][content="https://clydeetan.github.io/"]', 'meta[name="viewport"]',
+    'link[rel="icon"][href="favicon.svg"]']) {
+    assert.ok(await page.$(sel), `missing ${sel}`);
+  }
+  assert.equal((await fetch(BASE + 'favicon.svg')).status, 200);
+});
+
 module.exports = { openPage };
