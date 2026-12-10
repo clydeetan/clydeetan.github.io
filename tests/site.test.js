@@ -178,4 +178,25 @@ test('meta', async () => {
   assert.equal((await fetch(BASE + 'favicon.svg')).status, 200);
 });
 
+test('fix: hero links to LinkedIn and Trailhead', async () => {
+  const page = await openPage();
+  for (const h of ['https://www.linkedin.com/in/clydeetan/', 'https://www.salesforce.com/trailblazer/tanclydee']) {
+    assert.ok(await page.$(`.hero a[href="${h}"]`), `hero missing ${h}`);
+  }
+});
+
+test('fix: js class set before deferred script (no mobile nav flash)', async () => {
+  const context = await browser.newContext({ viewport: { width: 375, height: 800 } });
+  const page = await context.newPage();
+  await page.route('**/script.js', r => r.abort());
+  await page.goto(BASE);
+  assert.equal(await page.evaluate(() => document.documentElement.classList.contains('js')), true);
+});
+
+test('fix: case studies claim nothing beyond the CV', async () => {
+  const page = await openPage();
+  assert.doesNotMatch(await text(page, '#work'),
+    /shaped the data model|A working commission application|promoted to Technical Lead within 6 months/);
+});
+
 module.exports = { openPage };
