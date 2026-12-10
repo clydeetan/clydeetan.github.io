@@ -7,31 +7,300 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <a class="brand" href="#top">Clyde Enrique Tan</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Clyde Enrique Tan, back to top">
+        <span class="brand-mark" aria-hidden="true">CT</span>
+        <span class="brand-name">Clyde Enrique Tan</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <main id="top">
-    <header class="hero">
-      <h1>Clyde Enrique Tan</h1>
-      <a href="assets/CV_ClydeEnriqueTan_DEC_2026.pdf" download>Download CV</a>
+
+  <main id="main">
+    <header class="hero" id="top">
+      <div class="container hero-inner">
+        <img class="avatar" src="assets/avatar-placeholder.svg" alt="" width="160" height="160">
+        <div>
+          <p class="eyebrow">Salesforce Technical Architect</p>
+          <h1>Clyde Enrique Tan</h1>
+          <p class="lead">I design and lead enterprise Salesforce delivery, turning fragile legacy automation into scalable, maintainable architecture, and building the teams that run it.</p>
+          <ul class="stats">
+            <li><strong>8</strong> years on Salesforce</li>
+            <li><strong>18</strong> Salesforce credentials</li>
+            <li><strong>7</strong> architect certifications</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="assets/CV_ClydeEnriqueTan_DEC_2026.pdf" download>Download CV</a>
+            <a class="btn" href="#contact">Contact me</a>
+          </div>
+        </div>
+      </div>
     </header>
-    <section id="about"><h2>About</h2></section>
-    <section id="skills"><h2>Skills</h2></section>
-    <section id="work"><h2>Selected work</h2></section>
-    <section id="experience"><h2>Experience</h2></section>
-    <section id="certifications"><h2>Certifications</h2></section>
-    <section id="education"><h2>Education</h2></section>
-    <section id="contact"><h2>Contact</h2></section>
+
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>Salesforce Technical Architect with 8 years of experience designing, building and leading enterprise Salesforce delivery. I hold 18 Salesforce credentials, including 7 architect certifications (System and Application Architect).</p>
+        <p>I'm known for turning fragile legacy automations into scalable, maintainable designs, for building and growing delivery teams, and for raising engineering standards through training, mentoring and technical communities.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Architecture &amp; design</h3>
+            <ul class="chips">
+              <li>Solution design</li><li>Data modeling</li><li>Large data volumes (LDV)</li><li>Integration</li><li>Sharing &amp; visibility</li><li>Release &amp; deployment strategy</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Development</h3>
+            <ul class="chips">
+              <li>Apex</li><li>Lightning Web Components</li><li>Flow</li><li>Visualforce</li><li>Platform Events</li><li>REST integrations</li><li>Enterprise &amp; trigger frameworks</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Leadership</h3>
+            <ul class="chips">
+              <li>Onshore &amp; offshore team leadership</li><li>Technical hiring &amp; interview design</li><li>Training programs</li><li>Mentoring</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>DevOps &amp; AI</h3>
+            <ul class="chips">
+              <li>DevOps Center</li><li>CI/CD</li><li>Agentforce</li><li>Agentic development with AI coding agents</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <h2>Selected work</h2>
+        <p class="section-intro">Client work is confidential, so these case studies are anonymized.</p>
+        <div class="grid grid-2">
+          <article class="case card">
+            <h3>Apex framework redesign</h3>
+            <p class="case-meta">Enterprise program for a global client · 2026</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>The org's Apex was built on object-based "god classes", which drove up transaction runtime, governor-limit risk and test run times during deployments.</dd>
+              <dt>Approach</dt>
+              <dd>Co-led a redesign to feature-driven, layered classes, and modernized legacy automations into maintainable designs for the development team.</dd>
+              <dt>Outcome</dt>
+              <dd>Lower transaction runtime and governor-limit risk, and faster test runs during deployments.</dd>
+            </dl>
+          </article>
+          <article class="case card">
+            <h3>Territory management redesign</h3>
+            <p class="case-meta">Enterprise program for a global client · 2025</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>A legacy custom territory management feature failed daily and blocked sales users from their accounts.</dd>
+              <dt>Approach</dt>
+              <dd>Redesigned the feature end to end as project Technical Lead and owned its solution design.</dd>
+              <dt>Outcome</dt>
+              <dd>After go-live, errors became rare and users regained the access they needed.</dd>
+            </dl>
+          </article>
+          <article class="case card">
+            <h3>Commission system migration</h3>
+            <p class="case-meta">A technology brokerage · 2023–2024</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>An on-premise commission system had to move to Salesforce, with large-data-volume requirements.</dd>
+              <dt>Approach</dt>
+              <dd>Led the development team, shaped the data model and release strategy with the architect, and built core features hands-on: a data import tool, matching logic, the commission split engine, and split adjustments and templates (LWC + Apex).</dd>
+              <dt>Outcome</dt>
+              <dd>A working commission application on Salesforce, with record-locking failures refactored out and an outbound integration to an external system.</dd>
+            </dl>
+          </article>
+          <article class="case card">
+            <h3>Building a delivery team</h3>
+            <p class="case-meta">Enterprise program for a global client · 2024–2025</p>
+            <dl>
+              <dt>Problem</dt>
+              <dd>I started as the program's sole Philippines-based developer, and the team relied on higher-cost onshore roles.</dd>
+              <dt>Approach</dt>
+              <dd>Sourced and onboarded Philippines-based developers, then launched a graduate pipeline, writing the training materials and training the interns myself.</dd>
+              <dt>Outcome</dt>
+              <dd>Velocity held steady through the transition, interns went on to replace mid-level roles, and I was promoted to Technical Lead within 6 months.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li class="job">
+            <p class="job-date">Jan 2026 – Present</p>
+            <h3>Salesforce Technical Architect <span class="company">· VISEO</span></h3>
+            <p>Promoted to Technical Architect and assigned full-time as Technical Lead on an enterprise Salesforce program for a global client.</p>
+            <ul>
+              <li>Co-led a redesign of the org's Apex framework from object-based "god classes" to feature-driven layered classes, reducing transaction runtime and governor-limit risk and speeding up test runs during deployments.</li>
+              <li>Design solutions for new features and modernize legacy automations into scalable, maintainable designs.</li>
+              <li>Advise the client on technical hiring for its new Lebanon delivery hub.</li>
+              <li>Lead VISEO's Salesforce technical community: release-note updates and brown-bag sessions on LWC state management, API 67 sharing modes, Clean Code in Apex, Flow, DevOps and AI.</li>
+              <li>Own the technical interview exercises and process, and train new interviewers.</li>
+              <li>Create training materials, train interns and trainers, and mentor developers.</li>
+              <li>Lead an internal agentic development initiative, building an architect agent.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Sep 2024 – Dec 2025</p>
+            <h3>Salesforce Technical Lead <span class="company">· VISEO</span></h3>
+            <p>Started as the program's sole Philippines-based developer; promoted to project Technical Lead within 6 months.</p>
+            <ul>
+              <li>Owned solution design and technical direction for new features and enhancements.</li>
+              <li>Rebuilt the delivery team with Philippines-based developers, replacing higher-cost onshore roles while keeping velocity steady.</li>
+              <li>Launched a graduate pipeline; trained interns who went on to replace mid-level roles.</li>
+              <li>Redesigned a legacy territory management feature that failed daily; errors became rare after go-live.</li>
+              <li>Refactored a broken shipping opportunity automation into a dedicated feature class, sharply reducing related defects.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Apr 2023 – Sep 2024</p>
+            <h3>Salesforce Technical Lead <span class="company">· Simplus</span></h3>
+            <p>Technical Lead for migrating an on-premise commission system to Salesforce for a technology brokerage, with large-data-volume requirements.</p>
+            <ul>
+              <li>Led a Philippines-based development team; provided technical designs and reviewed code against best practices.</li>
+              <li>Partnered with the architect on release strategy, development lifecycle and deployment architecture.</li>
+              <li>Built core features: data import tool, matching logic, commission split engine, split adjustments and templates (LWC + Apex).</li>
+              <li>Refactored processes that failed on record locking; built an outbound integration using Flow.</li>
+              <li>Technical interviewer and mentor; led internal DevOps Center upskilling and a reusable components library.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Feb 2022 – Apr 2023</p>
+            <h3>Salesforce Senior Consultant <span class="company">· Capgemini</span></h3>
+            <p>Sales Cloud stream of a large multi-cloud implementation for a national internet service provider.</p>
+            <ul>
+              <li>Supported and optimized the client's Sales Cloud org.</li>
+              <li>Introduced a trigger framework, consolidating duplicate triggers into one optimized service class per object.</li>
+              <li>Cut test execution time by streamlining test data setup.</li>
+              <li>Earned 8 Salesforce certifications, including 5 architect certifications.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Feb 2021 – Feb 2022</p>
+            <h3>Salesforce Consultant <span class="company">· Simplus</span></h3>
+            <ul>
+              <li>Led an offshore development team; turned business requirements into technical designs and proofs of concept.</li>
+              <li>Delivered a near real-time integration (Apex callouts, Flow, triggers, Platform Events), an opportunity management tool and complex bookings and commissions automation.</li>
+              <li>Reviewed code, managed CI/CD deployments and wrote technical design documents.</li>
+              <li>Ran knowledge-transfer sessions and taught in the Simplus developer bootcamp.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Nov 2020 – Feb 2021</p>
+            <h3>Salesforce Developer <span class="company">· PCCW Solutions</span></h3>
+            <ul>
+              <li>Helped design and build a custom Coupon Management application.</li>
+              <li>Built a QR code generator (LWC + Apex) and an Apex REST web service for external systems.</li>
+              <li>Managed deployments with the ANT Migration Tool.</li>
+            </ul>
+          </li>
+          <li class="job">
+            <p class="job-date">Dec 2018 – Oct 2020</p>
+            <h3>Salesforce Developer <span class="company">· Accenture</span></h3>
+            <ul>
+              <li>Delivered declarative and programmatic development across multiple releases.</li>
+              <li>Built a CSV upload feature (Visualforce + Apex) and Apex trigger automations.</li>
+              <li>Handled deployments with change sets and data loads with Data Loader.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <h2>Certifications</h2>
+        <p class="section-intro">18 Salesforce credentials. <a href="https://www.salesforce.com/trailblazer/tanclydee" target="_blank" rel="noopener">Verify on Trailhead</a>.</p>
+        <div class="grid grid-3">
+          <div class="cert-group card">
+            <h3>Architect (7)</h3>
+            <ul>
+              <li>System Architect</li>
+              <li>Application Architect</li>
+              <li>Data Architect</li>
+              <li>Sharing and Visibility Architect</li>
+              <li>Integration Architect</li>
+              <li>Development Lifecycle and Deployment Architect</li>
+              <li>Identity and Access Management Architect</li>
+            </ul>
+          </div>
+          <div class="cert-group card">
+            <h3>Developer &amp; Admin (6)</h3>
+            <ul>
+              <li>Platform Developer II</li>
+              <li>Platform Developer I</li>
+              <li>Platform App Builder</li>
+              <li>Advanced Administrator</li>
+              <li>Administrator</li>
+              <li>Associate</li>
+            </ul>
+          </div>
+          <div class="cert-group card">
+            <h3>Consultant, Specialist &amp; AI (5)</h3>
+            <ul>
+              <li>Agentforce Specialist</li>
+              <li>Data Cloud Consultant</li>
+              <li>OmniStudio Consultant</li>
+              <li>AI Associate</li>
+              <li>Process Automation Accredited Professional</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <div class="card">
+          <h3>BS Computer Science <span class="company">· Christ the King College</span></h3>
+          <p class="job-date">June 2014 – March 2018</p>
+          <p>Best in Programming, Innovator of the Year and Leadership Award, Computer Science Department (2018).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-intro">Open to Salesforce architect roles, locally or overseas.</p>
+        <ul class="contact-list">
+          <li><span class="label">Email</span><a href="mailto:clydeenriquetan@gmail.com">clydeenriquetan@gmail.com</a></li>
+          <li><span class="label">Phone</span><a href="tel:+639569506223">+63 956 950 6223</a></li>
+          <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/clydeetan/" target="_blank" rel="noopener">linkedin.com/in/clydeetan</a></li>
+          <li><span class="label">Trailhead</span><a href="https://www.salesforce.com/trailblazer/tanclydee" target="_blank" rel="noopener">salesforce.com/trailblazer/tanclydee</a></li>
+        </ul>
+        <a class="btn btn-primary" href="assets/CV_ClydeEnriqueTan_DEC_2026.pdf" download>Download CV</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="year">2026</span> Clyde Enrique Tan</div>
+  </footer>
 </body>
 </html>

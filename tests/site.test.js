@@ -64,4 +64,64 @@ test('cv: link resolves', async () => {
   assert.match(res.headers.get('content-type'), /pdf/);
 });
 
+const text = (page, sel) => page.$eval(sel, e => e.textContent.replace(/\s+/g, ' ').trim());
+
+test('hero', async () => {
+  const page = await openPage();
+  assert.equal(await text(page, 'h1'), 'Clyde Enrique Tan');
+  assert.match(await text(page, '.hero'), /Salesforce Technical Architect/);
+  const stats = await text(page, '.stats');
+  for (const n of ['8', '18', '7']) assert.match(stats, new RegExp(`\\b${n}\\b`));
+  assert.ok(await page.$(`.hero a[href="${CV}"]`), 'hero CV link');
+  assert.ok(await page.$('.hero a[href="#contact"]'), 'hero contact link');
+});
+
+test('skills', async () => {
+  const page = await openPage();
+  const heads = await page.$$eval('#skills h3', h => h.map(e => e.textContent.trim()));
+  assert.deepEqual(heads, ['Architecture & design', 'Development', 'Leadership', 'DevOps & AI']);
+});
+
+test('work', async () => {
+  const page = await openPage();
+  const cases = await page.$$eval('#work .case', c => c.map(e => e.textContent));
+  assert.equal(cases.length, 4);
+  for (const c of cases) for (const l of ['Problem', 'Approach', 'Outcome']) assert.ok(c.includes(l), `case missing ${l}`);
+  assert.doesNotMatch(await text(page, 'body'), /Capgemini client|PLDT|Globe/);
+});
+
+test('experience', async () => {
+  const page = await openPage();
+  const jobs = await page.$$eval('#experience .job', j => j.map(e => e.textContent));
+  assert.equal(jobs.length, 7);
+  assert.match(jobs[0], /Salesforce Technical Architect/);
+  assert.match(jobs[0], /VISEO/);
+  assert.match(jobs[6], /Accenture/);
+});
+
+test('certifications', async () => {
+  const page = await openPage();
+  assert.equal((await page.$$('#certifications li')).length, 18);
+  const heads = (await page.$$eval('#certifications .cert-group h3', h => h.map(e => e.textContent))).join('|');
+  for (const g of ['Architect (7)', 'Developer & Admin (6)', 'Consultant, Specialist & AI (5)']) assert.ok(heads.includes(g), g);
+});
+
+test('education', async () => {
+  const page = await openPage();
+  const t = await text(page, '#education');
+  assert.match(t, /BS Computer Science/);
+  assert.match(t, /Christ the King College/);
+});
+
+test('contact', async () => {
+  const page = await openPage();
+  for (const h of ['mailto:clydeenriquetan@gmail.com', 'tel:+639569506223',
+    'https://www.linkedin.com/in/clydeetan/', 'https://www.salesforce.com/trailblazer/tanclydee']) {
+    assert.ok(await page.$(`#contact a[href="${h}"]`), `missing ${h}`);
+  }
+  const ext = await page.$$eval('a[href^="http"]', a => a.map(e => [e.target, e.rel]));
+  assert.ok(ext.length >= 2, 'external links');
+  for (const [t, r] of ext) { assert.equal(t, '_blank'); assert.match(r, /noopener/); }
+});
+
 module.exports = { openPage };
